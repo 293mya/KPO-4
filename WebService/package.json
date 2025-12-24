@@ -1,0 +1,13 @@
+{
+  "name": "ecommerce-web",
+  "version": "1.0.0",
+  "description": "E-Commerce Web Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server . -p 3000 -c-1",
+    "test": "echo \"No tests specified\""
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}

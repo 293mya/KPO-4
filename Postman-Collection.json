@@ -1,0 +1,145 @@
+{
+  "info": {
+    "_postman_id": "ecommerce-microservices",
+    "name": "E-Commerce Microservices",
+    "description": "API Collection for E-Commerce Payments and Orders Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5100/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5100",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Payments Service",
+      "item": [
+        {
+          "name": "Create Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5100/payments/accounts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["payments", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "Top Up Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1000.00\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5100/payments/accounts/user123/topup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["payments", "accounts", "user123", "topup"]
+            }
+          }
+        },
+        {
+          "name": "Get Balance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5100/payments/accounts/user123/balance",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["payments", "accounts", "user123", "balance"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders Service",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user123\",\n  \"amount\": 100.00,\n  \"description\": \"Laptop\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5100/orders/create",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["orders", "create"]
+            }
+          }
+        },
+        {
+          "name": "Get Orders List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5100/orders/list/user123",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["orders", "list", "user123"]
+            }
+          }
+        },
+        {
+          "name": "Get Order Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5100/orders/ord-12345/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["orders", "ord-12345", "status"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

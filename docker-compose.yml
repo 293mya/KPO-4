@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: ecommerce_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ecommerce
+
+  payments:
+    build:
+      context: ./PaymentsService
+      dockerfile: Dockerfile
+    container_name: ecommerce_payments
+    ports:
+      - "5001:5001"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5001
+      RABBITMQ_HOST: rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - payments_db:/app/data
+    networks:
+      - ecommerce
+
+  orders:
+    build:
+      context: ./OrdersService
+      dockerfile: Dockerfile
+    container_name: ecommerce_orders
+    ports:
+      - "5002:5002"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5002
+      RABBITMQ_HOST: rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - orders_db:/app/data
+    networks:
+      - ecommerce
+
+  gateway:
+    build:
+      context: ./ApiGateway
+      dockerfile: Dockerfile
+    container_name: ecommerce_gateway
+    ports:
+      - "5100:5100"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5100
+    depends_on:
+      - payments
+      - orders
+    networks:
+      - ecommerce
+
+  web:
+    build:
+      context: ./WebService
+      dockerfile: Dockerfile
+    container_name: ecommerce_web
+    ports:
+      - "3000:3000"
+ #   environment:
+ #     REACT_APP_API_URL: http://localhost:5000
+    depends_on:
+      - gateway
+    networks:
+      - ecommerce
+
+volumes:
+  rabbitmq_data:
+  payments_db:
+  orders_db:
+
+networks:
+  ecommerce:
+    driver: bridge

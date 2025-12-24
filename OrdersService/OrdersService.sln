@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 25.0.1706.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrdersService", "OrdersService.csproj", "{B7DFF0F3-B11F-4AEE-9A9E-69954BF967EC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B7DFF0F3-B11F-4AEE-9A9E-69954BF967EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7DFF0F3-B11F-4AEE-9A9E-69954BF967EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7DFF0F3-B11F-4AEE-9A9E-69954BF967EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7DFF0F3-B11F-4AEE-9A9E-69954BF967EC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EB40DC36-82A9-4A61-86AD-B065EE804855}
+	EndGlobalSection
+EndGlobal
